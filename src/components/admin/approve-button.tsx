@@ -8,7 +8,9 @@ export default function ApproveButton({ userId, hallName }: { userId: string, ha
 
   return (
     <button
-      onClick={() => startTransition(() => approveGestore(userId, hallName))}
+      onClick={() => startTransition(async () => {
+        await approveGestore(userId, hallName)
+      })}
       disabled={isPending}
       className="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded shadow-sm disabled:opacity-50 text-sm whitespace-nowrap"
     >
